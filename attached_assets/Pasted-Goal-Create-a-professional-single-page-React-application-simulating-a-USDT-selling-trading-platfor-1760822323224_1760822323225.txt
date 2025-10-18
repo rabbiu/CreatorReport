@@ -1,0 +1,83 @@
+Goal: Create a professional, single-page React application simulating a USDT selling/trading platform (like nrxpay.vercel.app) with full user authentication, real-time database management, and advanced features, optimized for a user-centric experience.
+
+Core Requirements:
+
+Technology: Single-file React application using functional components and hooks, styled entirely with Tailwind CSS.
+
+Aesthetics: Modern design featuring Dark Mode with an animated background and theme switcher.
+
+Currency: All transactions and displays must be in Indian Rupees (INR).
+
+Feature Set:
+
+Navigation:
+
+Bottom Navigation Bar: Must include Home, Trade, Order, Team, and Profile options.
+
+Back Button Logic: The primary header back arrow must be visible only on the Auth screen, Deposit screen, and Customer Support chat page. All other Profile sub-menus (Account Settings, MPIN, Payment Methods) must rely on an internal "Back to Profile Menu" button.
+
+Authentication & User Gating:
+
+Full Auth Flow: Implement Log In and Sign Up using Firebase Authentication.
+
+Sign Up: Must include fields for Email, Password, and Username.
+
+Security Gating: The Deposit button, Confirm Sell Order button, and navigation to Team and Order pages must be restricted to logged-in users (not anonymous guests).
+
+Real-Time Data Management (Firebase Firestore):
+
+User Data: Store and retrieve Username, MPIN, Payment Methods, and Order History per user ID.
+
+Live Rates: Exchange rates for Pure Funds, Mix Funds, and Gaming Funds must be fetched from the database, though the Admin Panel to edit these rates is removed.
+
+Commission Rate: The team commission rate (1.5%) must be dynamically pulled from the database.
+
+Pages & Components:
+
+Home Page (Dashboard):
+
+Display Wallet Balance (calculated from completed orders).
+
+Show Market Price for Pure, Mix, and Gaming Funds (fetched live from database).
+
+Quick Actions: Include Deposit (navigates to Deposit page) and Withdraw (navigates to Trade page).
+
+Trade Page (Sell):
+
+Fund Selection: Allow users to choose between Pure Funds, Mix Funds, and Gaming Funds to determine the exchange rate.
+
+Payout Methods: Allow selection between Bank and UPI.
+
+Security: Require entry of the 6-digit MPIN to confirm the sell order.
+
+Deposit Page:
+
+Display a mock USDT Deposit Address.
+
+Fields for Amount and Txn Hash.
+
+Order Page: Display the user's complete Order History (Deposit/Sell) with real-time status updates (Processing, Completed, Failed).
+
+Profile Page:
+
+Display Wallet Balance and Account Info.
+
+Sliding Transaction Summary: Must display a vertically sliding feed of mock deposit/withdrawal transactions.
+
+Top Button: Must display "Sign Up / Log In" or "Log Out".
+
+Management Menu (Gated): Includes links to:
+
+Account Settings: Update Username and Password (requires password confirmation).
+
+MPIN Setup: Set/Change a 6-digit MPIN.
+
+Payment Methods: Update UPI Details (Name, ID) and Bank Details (Name, Account No., IFSC, Mobile No.). Users can fill out one or both.
+
+Customer Support: Navigates to the AI Chat.
+
+AI Integration:
+
+AI Support Chat: A functional chat interface powered by the Gemini API for platform assistance.
+
+Transaction Risk Analysis (Trade Page): A button that calls the Gemini API to provide a concise, context-aware risk assessment based on the user's selected fund type and amount.
