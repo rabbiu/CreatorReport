@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -18,6 +18,12 @@ import AccountSettingsPage from "@/pages/AccountSettingsPage";
 import MPINSetupPage from "@/pages/MPINSetupPage";
 import PaymentMethodsPage from "@/pages/PaymentMethodsPage";
 import CustomerSupportPage from "@/pages/CustomerSupportPage";
+import AdminLoginPage from "@/pages/AdminLoginPage";
+import AdminDashboardPage from "@/pages/AdminDashboardPage";
+import AdminRatesPage from "@/pages/AdminRatesPage";
+import AdminUsersPage from "@/pages/AdminUsersPage";
+import AdminOrdersPage from "@/pages/AdminOrdersPage";
+import AdminSettingsPage from "@/pages/AdminSettingsPage";
 
 function Router() {
   return (
@@ -33,7 +39,27 @@ function Router() {
       <Route path="/profile/mpin" component={MPINSetupPage} />
       <Route path="/profile/payment" component={PaymentMethodsPage} />
       <Route path="/profile/support" component={CustomerSupportPage} />
+      <Route path="/admin/login" component={AdminLoginPage} />
+      <Route path="/admin/dashboard" component={AdminDashboardPage} />
+      <Route path="/admin/rates" component={AdminRatesPage} />
+      <Route path="/admin/users" component={AdminUsersPage} />
+      <Route path="/admin/orders" component={AdminOrdersPage} />
+      <Route path="/admin/settings" component={AdminSettingsPage} />
     </Switch>
+  );
+}
+
+function AppContent() {
+  const [location] = useLocation();
+  const isAdminPage = location.startsWith('/admin');
+
+  return (
+    <>
+      <AnimatedBackground />
+      <Router />
+      {!isAdminPage && <BottomNavigation />}
+      <Toaster />
+    </>
   );
 }
 
@@ -43,10 +69,7 @@ function App() {
       <ThemeProvider>
         <AuthProvider>
           <TooltipProvider>
-            <AnimatedBackground />
-            <Router />
-            <BottomNavigation />
-            <Toaster />
+            <AppContent />
           </TooltipProvider>
         </AuthProvider>
       </ThemeProvider>
